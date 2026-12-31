@@ -72,11 +72,11 @@ class NCR_captcha_on_login extends NCR_base_class {
 	public function uncr_captcha_on_login( $user, $password ) {
 
 		if ( ! isset( $_POST['g-recaptcha-response'] ) || empty( $_POST['g-recaptcha-response'] ) ) {
-			return new WP_Error( 'empty_captcha', __( 'CAPTCHA should not be empty', 'uncr_translate' ) );
+			return new WP_Error( 'empty_captcha', __( 'CAPTCHA should not be empty', 'uber-nocaptcha-recaptcha' ) );
 		}
 
 		if ( isset( $_POST['g-recaptcha-response'] ) && $this->uncr_validate_captcha() == 'false' ) {
-			return new WP_Error( 'invalid_captcha', __( 'CAPTCHA response was incorrect', 'uncr_translate' ) );
+			return new WP_Error( 'invalid_captcha', __( 'CAPTCHA response was incorrect', 'uber-nocaptcha-recaptcha' ) );
 		}
 
 		return $user;

@@ -54,7 +54,7 @@ class NCR_admin_notices {
    
 
                 echo '<div class="notice updated is-dismissible"><p>';
-                echo __('Site / Secrete key for Uber reCaptcha haven\'t yet been completed. Please go <a href="admin.php?page=uber-ncr-settings">here</a> and enter them so the plugin can function.', 'uncr_translate');
+                echo __('Site / Secrete key for Uber reCaptcha haven\'t yet been completed. Please go <a href="admin.php?page=uber-ncr-settings">here</a> and enter them so the plugin can function.', 'uber-nocaptcha-recaptcha');
                 echo "</p></div>";
                 
             }

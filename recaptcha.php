@@ -7,7 +7,7 @@
  * Author URI:        https://profiles.wordpress.org/raldea89/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       uncr_translate
+ * Text Domain:       uber-nocaptcha-recaptcha
  * Domain Path:       /languages/
  *
  *
