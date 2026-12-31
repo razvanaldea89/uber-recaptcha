@@ -148,11 +148,11 @@ class NCR_captcha_on_comment_form extends NCR_base_class {
 
 
 		if ( ! isset( $_POST['g-recaptcha-response'] ) || empty( $_POST['g-recaptcha-response'] ) ) {
-			$this->error = new WP_Error( 'empty_captcha', __( 'CAPTCHA should not be empty', 'uncr_translate' ) );
+			$this->error = new WP_Error( 'empty_captcha', __( 'CAPTCHA should not be empty', 'uber-nocaptcha-recaptcha' ) );
 		}
 
 		if ( isset( $_POST['g-recaptcha-response'] ) && $this->uncr_validate_captcha() == 'false' ) {
-			$this->error = new WP_Error( 'invalid_captcha', __( 'CAPTCHA response was incorrect', 'uncr_translate' ) );
+			$this->error = new WP_Error( 'invalid_captcha', __( 'CAPTCHA response was incorrect', 'uber-nocaptcha-recaptcha' ) );
 		}
 
 		return $commentdata;

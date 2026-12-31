@@ -169,7 +169,7 @@ class NCR_base_class {
 	 */
 	public function uncr_load_plugin_textdomain() {
 
-		load_plugin_textdomain( 'uncr_translate', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+		load_plugin_textdomain( 'uber-nocaptcha-recaptcha', false, dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/' );
 	}
 
 	/**
@@ -208,7 +208,7 @@ class NCR_base_class {
 			wp_localize_script( 'recaptchaGenerate', 'UNCR', $recapcha_settings );
 
 		} else {
-			return new WP_Error( 'script_handle_exists', __( 'A script with the same has already been registered. Plugin conflict', 'uncr_translate' ) );
+			return new WP_Error( 'script_handle_exists', __( 'A script with the same has already been registered. Plugin conflict', 'uber-nocaptcha-recaptcha' ) );
 		}
 
 

@@ -30,8 +30,8 @@ class NCR_options_panel extends NCR_render_engine {
 	 * @since   1.0.0
 	 */
 	public function ncr_register_menu_page() {
-		add_menu_page( __( 'Uber reCaptcha', 'uncr_translate' ),       // page title
-			__( 'Uber reCaptcha', 'uncr_translate' ),       // menu title
+		add_menu_page( __( 'Uber reCaptcha', 'uber-nocaptcha-recaptcha' ),       // page title
+			__( 'Uber reCaptcha', 'uber-nocaptcha-recaptcha' ),       // menu title
 			'manage_options',                               // capability
 			'uber-ncr-settings',                            // menu-slug
 			array( $this, 'ncr_render_settings' ),          // callback function to render the options
@@ -60,145 +60,145 @@ class NCR_options_panel extends NCR_render_engine {
 		$settings = array(
 
 			'public-key'       => array(
-				'title' => __( 'reCaptcha site key', 'uncr_translate' ),
+				'title' => __( 'reCaptcha site key', 'uber-nocaptcha-recaptcha' ),
 				'type'  => 'text',
 				'id'    => 'public_key_text' // id is generated using name + '_' + type
 			),
 			'private-key'      => array(
-				'title' => __( 'reCaptcha secret key', 'uncr_translate' ),
+				'title' => __( 'reCaptcha secret key', 'uber-nocaptcha-recaptcha' ),
 				'type'  => 'text',
 				'id'    => 'private_key_text' // id is generated using name + '_' + type
 			),
 			'captcha-key-type' => array(
-				'title'   => __( 'Captcha key type<br />( reCaptcha V2 )', 'uncr_translate' ),
+				'title'   => __( 'Captcha key type<br />( reCaptcha V2 )', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'radio',
 				'id'      => 'captcha_key_type',
 				'options' => array( //keys in the array should always be prefixed
-	                    'invisible' => __( 'Invisible', 'uncr_translate' ),
-	                    'normal' => __( 'I\'m not a robot.', 'uncr_translate' ),
+	                    'invisible' => __( 'Invisible', 'uber-nocaptcha-recaptcha' ),
+	                    'normal' => __( 'I\'m not a robot.', 'uber-nocaptcha-recaptcha' ),
 				),
 			),
 			'captcha-theme'    => array(
-				'title'   => __( 'Select reCaptcha skin', 'uncr_translate' ),
+				'title'   => __( 'Select reCaptcha skin', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'radio',
 				'id'      => 'captcha_theme_radio',
 				'options' => array(
-					'dark'  => __( 'Dark Theme', 'uncr_translate' ),
-					'light' => __( 'Light Theme', 'uncr_translate' ),
+					'dark'  => __( 'Dark Theme', 'uber-nocaptcha-recaptcha' ),
+					'light' => __( 'Light Theme', 'uber-nocaptcha-recaptcha' ),
 				),
 			),
 			'captcha-type'     => array(
-				'title'   => __( 'Captcha type', 'uncr_translate' ),
+				'title'   => __( 'Captcha type', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'radio',
 				'id'      => 'captcha_type_radio',
 				'options' => array( //keys in the array should always be prefixed
-				                    'audio' => __( 'Audio Captcha', 'uncr_translate' ),
-				                    'image' => __( 'Image Captcha', 'uncr_translate' ),
+				                    'audio' => __( 'Audio Captcha', 'uber-nocaptcha-recaptcha' ),
+				                    'image' => __( 'Image Captcha', 'uber-nocaptcha-recaptcha' ),
 				),
 			),
 			'disable-submit-button'     => array(
-				'title'   => __( 'Disable submit button ?', 'uncr_translate' ),
+				'title'   => __( 'Disable submit button ?', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'radio',
 				'id'      => 'disable_submit_button',
 				'options' => array( //keys in the array should always be prefixed
-	                    'yes' => __( 'Yes', 'uncr_translate' ),
-	                    'no' => __( 'No', 'uncr_translate' ),
+	                    'yes' => __( 'Yes', 'uber-nocaptcha-recaptcha' ),
+	                    'no' => __( 'No', 'uber-nocaptcha-recaptcha' ),
 				),
 			),
 			'captcha-language' => array(
-				'title'   => __( 'reCaptcha language', 'uncr_translate' ),
+				'title'   => __( 'reCaptcha language', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'select',
 				'id'      => 'captcha_language_select',
 				'options' => array(
-					__( 'Auto Detect', 'uncr_translate' )         		=> '',
-					__( 'Arabic', 'uncr_translate' )         			=> 'ar',
-					__( 'Afrikaans', 'uncr_translate' )         		=> 'af',
-					__( 'Amharic', 'uncr_translate' )         			=> 'am',
-					__( 'Armenian', 'uncr_translate' )         			=> 'hy',
-					__( 'Azerbaijani', 'uncr_translate' )         		=> 'az',
-					__( 'Basque', 'uncr_translate' )         			=> 'eu',
-					__( 'Bengali', 'uncr_translate' )         			=> 'bn',
-					__( 'Bulgarian', 'uncr_translate' )         		=> 'bg',
-					__( 'Catalan', 'uncr_translate' )         			=> 'ca',
-					__( 'Chinese (Hong Kong)', 'uncr_translate' )      	=> 'zh-HK',
-					__( 'Chinese (Simplified)', 'uncr_translate' )     	=> 'zh-CN',
-					__( 'Chinese (Traditional)', 'uncr_translate' )   	=> 'zh-TW',
-					__( 'Croatian', 'uncr_translate' )         			=> 'hr',
-					__( 'Czech', 'uncr_translate' )         			=> 'cs',
-					__( 'Danish', 'uncr_translate' )         			=> 'da',
-					__( 'Dutch', 'uncr_translate' )         			=> 'nl',
-					__( 'English (UK)', 'uncr_translate' )         		=> 'en-GB',
-					__( 'English (US)', 'uncr_translate' )         		=> 'en',
-					__( 'Estonian', 'uncr_translate' )         			=> 'et',
-					__( 'Filipino', 'uncr_translate' )         			=> 'fil',
-					__( 'Finnish', 'uncr_translate' )         			=> 'fi',
-					__( 'French', 'uncr_translate' )         			=> 'fr',
-					__( 'French (Canadian)', 'uncr_translate' )         => 'fr-CA',
-					__( 'Galician', 'uncr_translate' )         			=> 'gl',
-					__( 'Georgian', 'uncr_translate' )         			=> 'ka',
-					__( 'German', 'uncr_translate' )         			=> 'de',
-					__( 'German (Austria)', 'uncr_translate' )         	=> 'de-AT',
-					__( 'German (Switzerland)', 'uncr_translate' )    	=> 'de-CH',
-					__( 'Greek', 'uncr_translate' )         			=> 'el',
-					__( 'Gujarati', 'uncr_translate' )         			=> 'gu',
-					__( 'Hebrew', 'uncr_translate' )         			=> 'iw',
-					__( 'Hindi', 'uncr_translate' )         			=> 'hi',
-					__( 'Hungarain', 'uncr_translate' )         		=> 'hu',
-					__( 'Icelandic', 'uncr_translate' )         		=> 'is',
-					__( 'Indonesian', 'uncr_translate' )         		=> 'id',
-					__( 'Italian', 'uncr_translate' )         			=> 'it',
-					__( 'Japanese', 'uncr_translate' )         			=> 'ja',
-					__( 'Kannada', 'uncr_translate' )         			=> 'kn',
-					__( 'Korean', 'uncr_translate' )         			=> 'ko',
-					__( 'Laothian', 'uncr_translate' )         			=> 'lo',
-					__( 'Latvian', 'uncr_translate' )         			=> 'lv',
-					__( 'Lithuanian', 'uncr_translate' )         		=> 'lt',
-					__( 'Malay', 'uncr_translate' )         			=> 'ms',
-					__( 'Malayalam', 'uncr_translate' )         		=> 'ml',
-					__( 'Marathi', 'uncr_translate' )         			=> 'mr',
-					__( 'Mongolian', 'uncr_translate' )         		=> 'mn',
-					__( 'Norwegian', 'uncr_translate' )         		=> 'no',
-					__( 'Persian', 'uncr_translate' )         			=> 'fa',
-					__( 'Polish', 'uncr_translate' )         			=> 'pl',
-					__( 'Portuguese', 'uncr_translate' )         		=> 'pt',
-					__( 'Portuguese (Brazil)', 'uncr_translate' )     	=> 'pt-BR',
-					__( 'Portuguese (Portugal)', 'uncr_translate' )		=> 'pt-PT',
-					__( 'Romanian', 'uncr_translate' )					=> 'ro',
-					__( 'Russian', 'uncr_translate' )         			=> 'ru',
-					__( 'Serbian', 'uncr_translate' )         			=> 'sr',
-					__( 'Sinhalese', 'uncr_translate' )         		=> 'si',
-					__( 'Slovak', 'uncr_translate' )         			=> 'sk',
-					__( 'Slovenian', 'uncr_translate' )         		=> 'sl',
-					__( 'Spanish', 'uncr_translate' )         			=> 'es',
-					__( 'Spanish (Latin America)', 'uncr_translate' )	=> 'es-419',
-					__( 'Swahili', 'uncr_translate' )         			=> 'sw',
-					__( 'Swedish', 'uncr_translate' )         			=> 'sv',
-					__( 'Tamil', 'uncr_translate' )         			=> 'ta',
-					__( 'Telugu', 'uncr_translate' )         			=> 'te',
-					__( 'Thai', 'uncr_translate' )         				=> 'th',
-					__( 'Turkish', 'uncr_translate' )        			=> 'tr',
-					__( 'Ukrainian', 'uncr_translate' )         		=> 'uk',
-					__( 'Urdu', 'uncr_translate' )         				=> 'ur',
-					__( 'Vietnamese', 'uncr_translate' )         		=> 'vi',
-					__( 'Zulu', 'uncr_translate' )         				=> 'zu',
+					__( 'Auto Detect', 'uber-nocaptcha-recaptcha' )         		=> '',
+					__( 'Arabic', 'uber-nocaptcha-recaptcha' )         			=> 'ar',
+					__( 'Afrikaans', 'uber-nocaptcha-recaptcha' )         		=> 'af',
+					__( 'Amharic', 'uber-nocaptcha-recaptcha' )         			=> 'am',
+					__( 'Armenian', 'uber-nocaptcha-recaptcha' )         			=> 'hy',
+					__( 'Azerbaijani', 'uber-nocaptcha-recaptcha' )         		=> 'az',
+					__( 'Basque', 'uber-nocaptcha-recaptcha' )         			=> 'eu',
+					__( 'Bengali', 'uber-nocaptcha-recaptcha' )         			=> 'bn',
+					__( 'Bulgarian', 'uber-nocaptcha-recaptcha' )         		=> 'bg',
+					__( 'Catalan', 'uber-nocaptcha-recaptcha' )         			=> 'ca',
+					__( 'Chinese (Hong Kong)', 'uber-nocaptcha-recaptcha' )      	=> 'zh-HK',
+					__( 'Chinese (Simplified)', 'uber-nocaptcha-recaptcha' )     	=> 'zh-CN',
+					__( 'Chinese (Traditional)', 'uber-nocaptcha-recaptcha' )   	=> 'zh-TW',
+					__( 'Croatian', 'uber-nocaptcha-recaptcha' )         			=> 'hr',
+					__( 'Czech', 'uber-nocaptcha-recaptcha' )         			=> 'cs',
+					__( 'Danish', 'uber-nocaptcha-recaptcha' )         			=> 'da',
+					__( 'Dutch', 'uber-nocaptcha-recaptcha' )         			=> 'nl',
+					__( 'English (UK)', 'uber-nocaptcha-recaptcha' )         		=> 'en-GB',
+					__( 'English (US)', 'uber-nocaptcha-recaptcha' )         		=> 'en',
+					__( 'Estonian', 'uber-nocaptcha-recaptcha' )         			=> 'et',
+					__( 'Filipino', 'uber-nocaptcha-recaptcha' )         			=> 'fil',
+					__( 'Finnish', 'uber-nocaptcha-recaptcha' )         			=> 'fi',
+					__( 'French', 'uber-nocaptcha-recaptcha' )         			=> 'fr',
+					__( 'French (Canadian)', 'uber-nocaptcha-recaptcha' )         => 'fr-CA',
+					__( 'Galician', 'uber-nocaptcha-recaptcha' )         			=> 'gl',
+					__( 'Georgian', 'uber-nocaptcha-recaptcha' )         			=> 'ka',
+					__( 'German', 'uber-nocaptcha-recaptcha' )         			=> 'de',
+					__( 'German (Austria)', 'uber-nocaptcha-recaptcha' )         	=> 'de-AT',
+					__( 'German (Switzerland)', 'uber-nocaptcha-recaptcha' )    	=> 'de-CH',
+					__( 'Greek', 'uber-nocaptcha-recaptcha' )         			=> 'el',
+					__( 'Gujarati', 'uber-nocaptcha-recaptcha' )         			=> 'gu',
+					__( 'Hebrew', 'uber-nocaptcha-recaptcha' )         			=> 'iw',
+					__( 'Hindi', 'uber-nocaptcha-recaptcha' )         			=> 'hi',
+					__( 'Hungarain', 'uber-nocaptcha-recaptcha' )         		=> 'hu',
+					__( 'Icelandic', 'uber-nocaptcha-recaptcha' )         		=> 'is',
+					__( 'Indonesian', 'uber-nocaptcha-recaptcha' )         		=> 'id',
+					__( 'Italian', 'uber-nocaptcha-recaptcha' )         			=> 'it',
+					__( 'Japanese', 'uber-nocaptcha-recaptcha' )         			=> 'ja',
+					__( 'Kannada', 'uber-nocaptcha-recaptcha' )         			=> 'kn',
+					__( 'Korean', 'uber-nocaptcha-recaptcha' )         			=> 'ko',
+					__( 'Laothian', 'uber-nocaptcha-recaptcha' )         			=> 'lo',
+					__( 'Latvian', 'uber-nocaptcha-recaptcha' )         			=> 'lv',
+					__( 'Lithuanian', 'uber-nocaptcha-recaptcha' )         		=> 'lt',
+					__( 'Malay', 'uber-nocaptcha-recaptcha' )         			=> 'ms',
+					__( 'Malayalam', 'uber-nocaptcha-recaptcha' )         		=> 'ml',
+					__( 'Marathi', 'uber-nocaptcha-recaptcha' )         			=> 'mr',
+					__( 'Mongolian', 'uber-nocaptcha-recaptcha' )         		=> 'mn',
+					__( 'Norwegian', 'uber-nocaptcha-recaptcha' )         		=> 'no',
+					__( 'Persian', 'uber-nocaptcha-recaptcha' )         			=> 'fa',
+					__( 'Polish', 'uber-nocaptcha-recaptcha' )         			=> 'pl',
+					__( 'Portuguese', 'uber-nocaptcha-recaptcha' )         		=> 'pt',
+					__( 'Portuguese (Brazil)', 'uber-nocaptcha-recaptcha' )     	=> 'pt-BR',
+					__( 'Portuguese (Portugal)', 'uber-nocaptcha-recaptcha' )		=> 'pt-PT',
+					__( 'Romanian', 'uber-nocaptcha-recaptcha' )					=> 'ro',
+					__( 'Russian', 'uber-nocaptcha-recaptcha' )         			=> 'ru',
+					__( 'Serbian', 'uber-nocaptcha-recaptcha' )         			=> 'sr',
+					__( 'Sinhalese', 'uber-nocaptcha-recaptcha' )         		=> 'si',
+					__( 'Slovak', 'uber-nocaptcha-recaptcha' )         			=> 'sk',
+					__( 'Slovenian', 'uber-nocaptcha-recaptcha' )         		=> 'sl',
+					__( 'Spanish', 'uber-nocaptcha-recaptcha' )         			=> 'es',
+					__( 'Spanish (Latin America)', 'uber-nocaptcha-recaptcha' )	=> 'es-419',
+					__( 'Swahili', 'uber-nocaptcha-recaptcha' )         			=> 'sw',
+					__( 'Swedish', 'uber-nocaptcha-recaptcha' )         			=> 'sv',
+					__( 'Tamil', 'uber-nocaptcha-recaptcha' )         			=> 'ta',
+					__( 'Telugu', 'uber-nocaptcha-recaptcha' )         			=> 'te',
+					__( 'Thai', 'uber-nocaptcha-recaptcha' )         				=> 'th',
+					__( 'Turkish', 'uber-nocaptcha-recaptcha' )        			=> 'tr',
+					__( 'Ukrainian', 'uber-nocaptcha-recaptcha' )         		=> 'uk',
+					__( 'Urdu', 'uber-nocaptcha-recaptcha' )         				=> 'ur',
+					__( 'Vietnamese', 'uber-nocaptcha-recaptcha' )         		=> 'vi',
+					__( 'Zulu', 'uber-nocaptcha-recaptcha' )         				=> 'zu',
 
 				),
 			),
 			
 			'captcha-presence' => array(
-				'title'   => __( 'Enable reCaptcha on:', 'uncr_translate' ),
+				'title'   => __( 'Enable reCaptcha on:', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'checkbox',
 				'id'      => 'captcha_presence_checkbox',
 				'options' => array( //keys in the array should always be prefixed
-	                    'uncr_login_form'    => __( 'Login Screen', 'uncr_translate' ),
-	                    'uncr_register_form' => __( 'Register Screen', 'uncr_translate' ),
-	                    'uncr_comment_form'  => __( 'Comment Form', 'uncr_translate' ),
-	                    'uncr_lost_pwd'      => __( 'Recover Password Form', 'uncr_translate' ),
+	                    'uncr_login_form'    => __( 'Login Screen', 'uber-nocaptcha-recaptcha' ),
+	                    'uncr_register_form' => __( 'Register Screen', 'uber-nocaptcha-recaptcha' ),
+	                    'uncr_comment_form'  => __( 'Comment Form', 'uber-nocaptcha-recaptcha' ),
+	                    'uncr_lost_pwd'      => __( 'Recover Password Form', 'uber-nocaptcha-recaptcha' ),
 				),
 			),
 
 			'show-logged-users' => array(
-				'title'   => __( 'Enable reCaptcha for logged in users:', 'uncr_translate' ),
+				'title'   => __( 'Enable reCaptcha for logged in users:', 'uber-nocaptcha-recaptcha' ),
 				'type'    => 'multicheckbox',
 				'id'      => 'show_logged_users',
 				'options' => $this->uncr_get_wp_roles(),
@@ -217,7 +217,7 @@ class NCR_options_panel extends NCR_render_engine {
 
 		// Check that the user is allowed to update options
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'uncr_translate' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'uber-nocaptcha-recaptcha' ) );
 		}
 
 		// save options
@@ -240,11 +240,11 @@ class NCR_options_panel extends NCR_render_engine {
 		<!-- Create a header in the default WordPress 'wrap' container -->
 		<div class='wrap uncr-wrap'>
 
-			<h1><?php esc_html_e( 'Uber Google reCaptcha plugin', 'uncr_translate' ); ?></h1>
-			<p class="uncr-about-text"><?php echo esc_html__( 'Thank you for choosing Uber Google reCaptcha plugin. An easy to use security plugin that adds Googles\' reCaptcha to comment, register & lost password forms.', 'uncr_translate' ); ?>
+			<h1><?php esc_html_e( 'Uber Google reCaptcha plugin', 'uber-nocaptcha-recaptcha' ); ?></h1>
+			<p class="uncr-about-text"><?php echo esc_html__( 'Thank you for choosing Uber Google reCaptcha plugin. An easy to use security plugin that adds Googles\' reCaptcha to comment, register & lost password forms.', 'uber-nocaptcha-recaptcha' ); ?>
 
 			<div class='uncr-badge'>
-				<span><?php echo esc_html__( 'Version: ', 'uncr_translate' ) . UNCR__PLUGIN_VERSION; ?></span></div>
+				<span><?php echo esc_html__( 'Version: ', 'uber-nocaptcha-recaptcha' ) . UNCR__PLUGIN_VERSION; ?></span></div>
 
 			<?php settings_errors(); ?>
 
@@ -255,7 +255,7 @@ class NCR_options_panel extends NCR_render_engine {
 				$options = get_option( 'uncr_settings' );
 
 				if ( empty( $options['public_key_text'] ) || empty( $options['private_key_text'] ) ) { ?>
-					<p class="get-recaptcha-key"><?php echo esc_html__( 'Get your reCaptcha site & secret keys by clicking the following link:  ', 'uncr_translate' ) . '<a href="https://www.google.com/recaptcha/intro/index.html" target="_blank" title="Google reCaptcha">' . esc_html__( 'Opens in a new tab', 'uncr_translate' ) . '</a>'; ?></p>
+					<p class="get-recaptcha-key"><?php echo esc_html__( 'Get your reCaptcha site & secret keys by clicking the following link:  ', 'uber-nocaptcha-recaptcha' ) . '<a href="https://www.google.com/recaptcha/intro/index.html" target="_blank" title="Google reCaptcha">' . esc_html__( 'Opens in a new tab', 'uber-nocaptcha-recaptcha' ) . '</a>'; ?></p>
 				<?php } ?>
 
 				<?php settings_fields( 'uncr_settings_group' );               //settings group, defined as first argument in register_setting ?>
